@@ -343,6 +343,11 @@
 
 <!-- PRODUCTS -->
 <h2 class="section-title">Featured Products</h2>
+<div style="text-align:center;margin:.5rem 1rem 1.5rem">
+  <input id="searchInput" type="text" placeholder="Search products…"
+    oninput="renderProducts()"
+    style="padding:.6rem 1.1rem;border:1px solid #ddd;border-radius:30px;font-size:.95rem;width:100%;max-width:400px;outline:none;font-family:inherit" />
+</div>
 <div class="products" id="productGrid"></div>
 
 <!-- OVERLAY -->
@@ -411,8 +416,10 @@
   let cart = {};
 
   function renderProducts() {
+    const query = (document.getElementById('searchInput')?.value || '').toLowerCase();
+    const filtered = products.filter(p => p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
     const grid = document.getElementById('productGrid');
-    grid.innerHTML = products.map(p => `
+    grid.innerHTML = filtered.map(p => `
       <div class="card">
         <img src="${p.img}" alt="${p.name}" loading="lazy" />
         <div class="card-body">
